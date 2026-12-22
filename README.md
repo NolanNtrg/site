@@ -8,6 +8,13 @@ A French-language portfolio and journal built with Node 24, pnpm and Vite+.
 
 Scroll or tap a cover to zoom in. Swipe horizontally or use the arrow keys to switch records. Press Escape to return to the collection.
 
+## Netlify deployment
+
+Import the repository in Netlify with the repository root as the base directory.
+`netlify.toml` selects Node 24, runs `pnpm run build` and publishes `dist`.
+Netlify uses the pnpm version pinned in `package.json`. Hash routes such as
+`/#/index` work without server rewrites.
+
 ## Artwork sources
 
 - [Travis Scott — UTOPIA](https://music.apple.com/us/album/utopia/1699712635)
