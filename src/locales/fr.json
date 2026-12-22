@@ -1,0 +1,20 @@
+{
+  "shelf": "Étagère de vinyles",
+  "index": "Index",
+  "about": "À propos",
+  "aboutPath": "/a-propos",
+  "introduction": "Je suis Nolan Notargiacomo. Cette étagère rassemble mes projets et mon journal. Chaque pochette ouvre une nouvelle page de la collection.",
+  "collection": "Collection",
+  "previous": "Précédent",
+  "next": "Suivant",
+  "explore": "Défiler pour explorer",
+  "close": "Fermer",
+  "project": {
+    "label": "Projet",
+    "description": "Emplacement réservé à un projet du portfolio."
+  },
+  "journal": {
+    "label": "Journal",
+    "description": "Emplacement réservé à une note du journal."
+  }
+}

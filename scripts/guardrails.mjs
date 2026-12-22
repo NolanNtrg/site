@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
-if (statSync("AGENTS.md").size > 1500) throw Error("AGENTS.md dépasse le budget de 1500 octets");
+if (statSync("AGENTS.md").size > 1500) throw Error("AGENTS.md exceeds the 1500-byte limit");
 for (const file of readdirSync("src", { recursive: true })) {
   if (!/\.[jt]sx?$/.test(file)) continue;
   if (
@@ -7,5 +7,5 @@ for (const file of readdirSync("src", { recursive: true })) {
       readFileSync("src/" + file, "utf8"),
     )
   )
-    throw Error("Directive ou dette interdite dans " + file);
+    throw Error("Disallowed suppression or unfinished work in " + file);
 }

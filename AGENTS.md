@@ -1,12 +1,14 @@
 # Portfolio
 
-Utiliser Vite+ avec pnpm. Lancer `vp run ready` avant livraison.
-Conserver TypeScript strict et la validation Effect à la frontière des données.
-Aucune suppression de diagnostic. Corriger la cause. Garder ce guide sous 1500 octets.
-Tester les règles de navigation avec vite-plus/test. Aucun test E2E.
-Vérifier le rendu mobile et bureau, le clavier et la réduction des animations.
-Une nouvelle interaction doit avoir une sortie visible. Libérer les ressources WebGL et les écouteurs au démontage.
-Les contenus de démonstration restent identifiables. Ne jamais inventer d’informations personnelles.
+Write all code, tests, diagnostics, configuration and documentation in English. Keep French interface copy in `src/locales/fr.json` and album metadata in `src/albums.json`. Preserve original album and artist names.
+
+Use Vite+ with pnpm. Run `vp run ready` before delivery.
+Keep TypeScript strict and validate incoming data with Effect.
+Fix the cause of diagnostics without suppressions. Keep this guide under 1500 bytes.
+Test navigation rules with vite-plus/test. Do not add end-to-end tests.
+Check mobile and desktop layouts, keyboard navigation and reduced motion.
+Give every new interaction a visible way out. Release WebGL resources and event listeners on unmount.
+Clearly identify demo content. Never invent personal information.
 
 ## Commits and pull requests
 

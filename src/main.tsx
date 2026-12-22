@@ -13,6 +13,7 @@ import {
 } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Grid2X2, X } from "lucide-react";
 import { collection, clamp, wrap } from "./collection";
+import copy from "./locales/fr.json";
 import { mount } from "./scene";
 import "@fontsource-variable/inter";
 import "./style.css";
@@ -100,7 +101,7 @@ function Home() {
   }, [open, focused, index, info]);
   return (
     <>
-      <canvas ref={canvas} aria-label="Étagère de vinyles" />
+      <canvas ref={canvas} aria-label={copy.shelf} />
       {fallback && (
         <div className="fallback">
           {collection.map(({ cover, sleeve, title }, i) => (
@@ -123,10 +124,10 @@ function Home() {
         <nav>
           <Link to="/index">
             <Grid2X2 size={16} />
-            Index
+            {copy.index}
           </Link>
-          <Link to="/a-propos">
-            À propos
+          <Link to={copy.aboutPath}>
+            {copy.about}
             <ArrowUpRight size={17} />
           </Link>
         </nav>
@@ -138,12 +139,12 @@ function Home() {
           ) : (
             <button onClick={back}>
               <ArrowLeft />
-              Collection
+              {copy.collection}
             </button>
           )}
           {focused ? (
             <section aria-live="polite">
-              <button aria-label="Précédent" onClick={() => select(index - 1)}>
+              <button aria-label={copy.previous} onClick={() => select(index - 1)}>
                 <ArrowLeft />
               </button>
               <button onClick={() => setInfo(true)}>
@@ -151,14 +152,14 @@ function Home() {
                 <span>{entry.title}</span>
                 <ArrowUpRight />
               </button>
-              <button aria-label="Suivant" onClick={() => select(index + 1)}>
+              <button aria-label={copy.next} onClick={() => select(index + 1)}>
                 <ArrowRight />
               </button>
             </section>
           ) : (
             <button className="explore" onClick={() => select(index)}>
               <ArrowDown />
-              Défiler pour explorer
+              {copy.explore}
             </button>
           )}
           <a href="https://github.com/NolanNtrg" target="_blank" rel="noreferrer">
@@ -169,14 +170,14 @@ function Home() {
       )}
       {info && (
         <article>
-          <button className="close" onClick={() => setInfo(false)} aria-label="Fermer">
+          <button className="close" onClick={() => setInfo(false)} aria-label={copy.close}>
             <X />
           </button>
           <small>
-            {entry.artist} · {entry.kind}
+            {entry.artist} · {copy[entry.kind].label}
           </small>
           <h1>{entry.title}</h1>
-          <p>{entry.description}</p>
+          <p>{copy[entry.kind].description}</p>
         </article>
       )}
       {open && (
@@ -185,12 +186,12 @@ function Home() {
             if (e.key === "Escape") void navigate({ to: "/" });
           }}
         >
-          <Link autoFocus className="close" to="/" aria-label="Fermer">
+          <Link autoFocus className="close" to="/" aria-label={copy.close}>
             <X />
           </Link>
           {path === "/index" ? (
             <>
-              <h1>Index</h1>
+              <h1>{copy.index}</h1>
               {collection.map(({ cover, title, artist }, i) => (
                 <Link className="row" key={title} to="/" onClick={() => select(i)}>
                   <img src={cover} alt="" />
@@ -204,11 +205,8 @@ function Home() {
             </>
           ) : (
             <>
-              <h1>À propos</h1>
-              <p>
-                Je suis Nolan Notargiacomo. Cette étagère rassemble mes projets et mon journal.
-                Chaque pochette ouvre une nouvelle page de la collection.
-              </p>
+              <h1>{copy.about}</h1>
+              <p>{copy.introduction}</p>
               <a href="https://github.com/NolanNtrg">
                 GitHub <ArrowUpRight />
               </a>
@@ -224,7 +222,7 @@ const root = createRootRoute({ component: Home });
 const router = createRouter({
   history: createHashHistory(),
   routeTree: root.addChildren(
-    (["/", "/index", "/a-propos"] as const).map((path) =>
+    (["/", "/index", copy.aboutPath] as const).map((path) =>
       createRoute({ getParentRoute: () => root, path, component: () => null }),
     ),
   ),

@@ -1,16 +1,16 @@
 import { levels } from "./shelves";
 import { expect, it } from "vite-plus/test";
 import { clamp, wrap, collection } from "./collection";
-it("navigue en boucle dans les deux sens", () => {
+it("wraps around the collection in both directions", () => {
   expect(wrap(-1)).toBe(collection.length - 1);
   expect(wrap(collection.length)).toBe(0);
   expect(wrap(3)).toBe(3);
 });
-it("borne le zoom sans perdre les étapes intermédiaires", () => {
+it("clamps zoom while preserving intermediate values", () => {
   expect([-1, 0, 0.5, 1, 2].map(clamp)).toEqual([0, 0, 0.5, 1, 1]);
 });
 
-it("répartit les dix pochettes sur les deux murs, de haut en bas", () => {
+it("places ten records across both walls in rows of three, three and four", () => {
   expect(levels.flatMap((level) => level.slots)).toHaveLength(collection.length);
   expect(levels.map(({ slots }) => slots.map((slot) => slot.wall))).toEqual([
     ["left", "back", "back"],

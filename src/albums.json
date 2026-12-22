@@ -1,0 +1,63 @@
+[
+  {
+    "title": "UTOPIA",
+    "artist": "Travis Scott",
+    "cover": "/covers/utopia.webp",
+    "kind": "project"
+  },
+  {
+    "title": "Days Before Rodeo (Deluxe – 10 ans)",
+    "artist": "Travis Scott",
+    "cover": "/covers/days-before-rodeo.webp",
+    "sleeve": "/covers/days-before-rodeo-sleeve.webp",
+    "kind": "journal"
+  },
+  {
+    "title": "Vanille Fraise",
+    "artist": "nelick",
+    "cover": "/covers/vanille-fraise.webp",
+    "kind": "project"
+  },
+  {
+    "title": "ASTROWORLD",
+    "artist": "Travis Scott",
+    "cover": "/covers/astroworld.webp",
+    "kind": "journal"
+  },
+  {
+    "title": "Birds in the Trap Sing McKnight",
+    "artist": "Travis Scott",
+    "cover": "/covers/birds-in-the-trap-sing-mcknight.webp",
+    "kind": "project"
+  },
+  {
+    "title": "Rodeo",
+    "artist": "Travis Scott",
+    "cover": "/covers/rodeo.webp",
+    "kind": "journal"
+  },
+  {
+    "title": "MUSIC",
+    "artist": "Playboi Carti",
+    "cover": "/covers/music.webp",
+    "kind": "project"
+  },
+  {
+    "title": "Whole Lotta Red",
+    "artist": "Playboi Carti",
+    "cover": "/covers/whole-lotta-red.webp",
+    "kind": "journal"
+  },
+  {
+    "title": "Playboi Carti",
+    "artist": "Playboi Carti",
+    "cover": "/covers/playboi-carti.webp",
+    "kind": "project"
+  },
+  {
+    "title": "Love Sick (Deluxe)",
+    "artist": "Don Toliver",
+    "cover": "/covers/love-sick-deluxe.webp",
+    "kind": "journal"
+  }
+]

@@ -1,14 +1,14 @@
 # Collection
 
-Portfolio et journal en français. Node 24, pnpm et Vite+.
+A French-language portfolio and journal built with Node 24, pnpm and Vite+.
 
-- `vp install` puis `vp dev` pour démarrer.
-- `vp run ready` pour les contrôles, tests unitaires et build statique dans `dist`.
-- Les pochettes sont dans `public/covers`. L’ordre et les textes se modifient dans `src/collection.ts`.
+- Run `vp install` and then `vp dev` to start the development server.
+- Run `vp run ready` to check the code, run unit tests and build the static site in `dist`.
+- Edit `src/albums.json` to change the album order and metadata. Cover images live in `public/covers` and French interface text lives in `src/locales/fr.json`.
 
-Faire défiler ou toucher une pochette pour zoomer. Glisser horizontalement ou utiliser les flèches pour changer de disque. Échap revient à la collection.
+Scroll or tap a cover to zoom in. Swipe horizontally or use the arrow keys to switch records. Press Escape to return to the collection.
 
-## Sources des visuels
+## Artwork sources
 
 - [Travis Scott — UTOPIA](https://music.apple.com/us/album/utopia/1699712635)
 - [nelick — Vanille Fraise](https://music.apple.com/us/album/vanille-fraise/1643154765)
@@ -19,4 +19,4 @@ Faire défiler ou toucher une pochette pour zoomer. Glisser horizontalement ou u
 - [Playboi Carti — Whole Lotta Red](https://music.apple.com/us/album/whole-lotta-red/1546163603)
 - [Playboi Carti — Playboi Carti](https://music.apple.com/us/album/playboi-carti/1440887343)
 - [Don Toliver — Love Sick (Deluxe)](https://music.apple.com/us/album/love-sick-deluxe/1674872963)
-- Travis Scott — Days Before Rodeo, édition anniversaire ([jaquette](https://www.grailed.com/listings/66296712-travis-scott-travis-scott-days-before-rodeo-deluxe-album-vinyl-record), [surpochette](https://www.grailed.com/listings/71938747-spider-worldwide-x-travis-scott-travis-scott-days-before-rodeo-vinyl-deluxe))
+- Travis Scott — Days Before Rodeo, anniversary edition ([cover](https://www.grailed.com/listings/66296712-travis-scott-travis-scott-days-before-rodeo-deluxe-album-vinyl-record), [outer sleeve](https://www.grailed.com/listings/71938747-spider-worldwide-x-travis-scott-travis-scott-days-before-rodeo-vinyl-deluxe))
