@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.netlify/
+.tanstack/
+.vite/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+src/routeTree.gen.ts
+src/catalog.gen.json
+.fallow/

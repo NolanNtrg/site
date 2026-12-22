@@ -1,0 +1,11 @@
+/content/ @NolanNtrg
+/tools/ @NolanNtrg
+/.agents/ @NolanNtrg
+/.github/ @NolanNtrg
+/.vite-hooks/ @NolanNtrg
+/AGENTS.md @NolanNtrg
+/*config.ts @NolanNtrg
+/tsconfig.json @NolanNtrg
+/package.json @NolanNtrg
+/pnpm-*.yaml @NolanNtrg
+/netlify.toml @NolanNtrg

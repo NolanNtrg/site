@@ -1,0 +1,42 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "vp config --hooks --no-agent",
+    "dev": "pnpm content && vp dev",
+    "build": "pnpm content && vp build",
+    "check": "effect-tsgo vp check --deny-warnings",
+    "test": "vp test run",
+    "auditSite": "node tools/audit.ts",
+    "content": "node tools/generate.ts",
+    "ready": "pnpm auditSite && pnpm build && pnpm check && pnpm test && pnpm quality",
+    "quality": "fallow dead-code --fail-on-issues && fallow dupes --fail-on-issues && fallow health --complexity --fail-on-issues"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "effect": "4.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.79.0",
+    "@netlify/vite-plugin-tanstack-start": "1.4.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "fallow": "3.59.1",
+    "oxc-parser": "0.163.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.0.2",
+    "vite-plus": "1.11.1",
+    "yaml": "^2.8.2"
+  },
+  "engines": {
+    "node": ">=24.22.3"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
