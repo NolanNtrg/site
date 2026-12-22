@@ -14,6 +14,12 @@ export function mount(
   const textures: T.Texture[] = [];
   const cube = new T.BoxGeometry(),
     plane = new T.PlaneGeometry();
+  // Project the artwork straight through the sleeve so each side follows its nearest edge.
+  const sleeveGeometry = new T.BoxGeometry();
+  const { position, uv } = sleeveGeometry.attributes;
+  for (let i = 0; i < position.count; i++) {
+    uv.setXY(i, position.getX(i) + 0.5, position.getY(i) + 0.5);
+  }
   function box(
     parent: T.Object3D,
     x: number,
@@ -219,7 +225,6 @@ export function mount(
       }
       shadow(parent, x - 0.045, y - 0.055, 0.056, 1, 1, 0.28);
       shadow(parent, x - 0.018, y - 0.022, 0.057, 1, 1, 0.22, 0.04);
-      box(sleeve, 0, 0.5, 0.0235, 1, 1, 0.047, "#766959");
       shadow(parent, x, surface + 0.002, foot + 0.02, 1, 0.075, 0.34, 0.027).rotation.x =
         -Math.PI / 2;
       const entry = collection[covers.length];
@@ -230,6 +235,13 @@ export function mount(
         sleeve.add(outer);
       }
       const cover = new T.Mesh(plane, artwork(entry.cover));
+      const body = new T.Mesh(
+        sleeveGeometry,
+        new T.MeshStandardMaterial({ map: outer?.material.map ?? cover.material.map }),
+      );
+      body.scale.z = 0.047;
+      body.position.set(0, 0.5, body.scale.z / 2);
+      sleeve.add(body);
       cover.position.set(0, 0.5, faceDepth);
       sleeve.add(cover);
       targets.set(cover, covers.length);
@@ -361,6 +373,7 @@ export function mount(
         if (m instanceof T.Mesh) m.material.dispose();
       });
       textures.forEach((t) => t.dispose());
+      sleeveGeometry.dispose();
       cube.dispose();
       plane.dispose();
       renderer.dispose();
