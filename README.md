@@ -2,9 +2,15 @@
 
 A French-language portfolio and journal built with Node 24, pnpm and Vite+.
 
-- Run `vp install` and then `vp dev` to start the development server.
+- Run `vp install` and then `pnpm dev` to start the development server.
 - Run `vp run ready` to check the code, run unit tests and build the static site in `dist`.
 - Edit `src/albums.json` to change the album order and metadata. Cover images live in `public/covers` and French interface text lives in `src/locales/fr.json`.
+
+## Parallel development
+
+Run `pnpm dev` or `vp run dev` in each terminal. Vite listens on `127.0.0.1` and tries ports 5173, 5174, 5175 and so on until it finds a free port. Open the URL printed in each terminal.
+
+The script runs `vp dev --bypass-lock`. Plain `vp dev` is a built-in command that skips the package script and checks for another server in the same project and mode. Servers started in the same folder share source files. Use separate Git worktrees for independent edits.
 
 ## Browsing the collection
 
