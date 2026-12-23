@@ -21,8 +21,7 @@ footer,
 nav,
 a,
 button,
-section,
-.clock {
+section {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -84,14 +83,8 @@ footer svg,
   width: 17px;
   height: 17px;
 }
-.clock i {
-  width: 7px;
-  height: 7px;
-  background: #497953;
-  border-radius: 50%;
-}
-.clock span {
-  color: #706e68;
+footer > a {
+  margin-left: auto;
 }
 .explore,
 section {
