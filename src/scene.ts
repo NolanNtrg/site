@@ -270,6 +270,8 @@ export function mount(
     target = new T.Vector3();
   let zoom = 0,
     index = 0,
+    intro = 1,
+    previewDistance = 8,
     distance = 8,
     focus = 3,
     frame = 0,
@@ -328,10 +330,14 @@ export function mount(
     const heading = T.MathUtils.lerp(homeYaw, selected.yaw, zoom);
     yaw = T.MathUtils.lerp(yaw, heading, speed);
     camera.rotation.set(-T.MathUtils.lerp(homePitch, lean, progress), yaw, 0, "YXZ");
+    const overview = T.MathUtils.lerp(distance, previewDistance, intro);
     camera.position
-      .set(0, 0, T.MathUtils.lerp(distance, focus, progress))
+      .set(0, 0, T.MathUtils.lerp(overview, focus, progress))
       .applyQuaternion(camera.quaternion)
       .add(center);
+    // Frame the top row at the lower edge of the hero, then pull back to reveal all rows.
+    camera.position.x -= 0.48 * intro;
+    camera.position.y += intro * (levels[0].y + 0.71 - home.y + 0.104 * previewDistance);
     if (
       fading ||
       progress !== zoom ||
@@ -349,6 +355,7 @@ export function mount(
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     const scale = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+    previewDistance = Math.max(4.35, 3.85 / camera.aspect) / scale + 0.55;
     distance = Math.max(6.23, 4.72 / camera.aspect) / scale + 0.55;
     focus = Math.max(1.59, 1.28 / camera.aspect) / scale;
     if (!frame) move();
@@ -379,7 +386,7 @@ export function mount(
       canvas.style.cursor = hit(e) >= 0 ? "pointer" : "default";
       return;
     }
-    if (Math.abs(e.clientY - drag.y) > Math.abs(e.clientX - drag.x)) {
+    if (intro === 0 && Math.abs(e.clientY - drag.y) > Math.abs(e.clientX - drag.x)) {
       zoomBy((drag.previous - e.clientY) / 220);
     }
     drag.previous = e.clientY;
@@ -399,6 +406,10 @@ export function mount(
     }
   };
   return {
+    reveal(value: number) {
+      intro = value;
+      if (!frame) move();
+    },
     update(z: number, i: number) {
       zoom = z;
       index = i;
