@@ -172,7 +172,16 @@ export function mount(
     map.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
     return new T.MeshBasicMaterial({ map, transparent: true });
   }
+  const veil = new T.MeshBasicMaterial({
+    color: 0xeeeae3,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    depthTest: false,
+  });
   const covers: {
+    shade: T.Mesh<T.PlaneGeometry, T.Material>;
+    emphasis: number;
     face: T.Mesh;
     yaw: number;
     outer?: T.Mesh<T.PlaneGeometry, T.MeshBasicMaterial>;
@@ -231,7 +240,8 @@ export function mount(
       const outer = entry.sleeve ? new T.Mesh(plane, artwork(entry.sleeve)) : undefined;
       if (outer) {
         outer.material.depthWrite = false;
-        outer.position.set(0, 0.5, faceDepth + 0.003);
+        // Render order layers the artwork without exposing its edges at oblique angles.
+        outer.position.set(0, 0.5, faceDepth);
         sleeve.add(outer);
       }
       const cover = new T.Mesh(plane, artwork(entry.cover));
@@ -245,16 +255,12 @@ export function mount(
       cover.position.set(0, 0.5, faceDepth);
       sleeve.add(cover);
       targets.set(cover, covers.length);
-      covers.push({ face: cover, yaw: parent.rotation.y, outer });
+      const shade = sheet(outer ?? cover, 0, 0, 0, 1, 1, veil.clone());
+      shade.material.depthTest = true;
+      shade.renderOrder = 3;
+      covers.push({ face: cover, yaw: parent.rotation.y, outer, shade, emphasis: 0 });
     }
   }
-  const veil = new T.MeshBasicMaterial({
-    color: 0xeeeae3,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-    depthTest: false,
-  });
   const curtain = sheet(camera, 0, 0, -0.1, 10, 10, veil);
   curtain.renderOrder = 1;
   const homeYaw = T.MathUtils.degToRad(36),
@@ -273,19 +279,48 @@ export function mount(
   function render() {
     renderer.render(scene, camera);
   }
+  let lastMove = 0;
   function move() {
+    const now = performance.now();
+    const elapsed = frame ? now - lastMove : 0;
+    lastMove = now;
+    let fading = false;
     const selected = covers[index];
-    const speed = reduced.matches ? 1 : 0.16;
+    // Keep the departing record in view until its sleeve is visible again.
+    let speed = reduced.matches ? 1 : 0.16;
+    covers.forEach(({ outer }, i) => {
+      if (!outer) return;
+      const targetOpacity = i === index ? 1 - zoom : 1;
+      const current = outer.material.opacity;
+      const duration = targetOpacity < current ? 240 : 160;
+      const opacity = reduced.matches
+        ? targetOpacity
+        : T.MathUtils.clamp(
+            targetOpacity,
+            current - elapsed / duration,
+            current + elapsed / duration,
+          );
+      outer.material.opacity = opacity;
+      if (opacity !== targetOpacity) fading = true;
+      if (targetOpacity === 1) speed *= T.MathUtils.smoothstep(opacity, 0.5, 1);
+    });
     progress = T.MathUtils.lerp(progress, zoom, speed);
     if (Math.abs(progress - zoom) < 0.0001) progress = zoom;
     veil.opacity = 0.88 * progress ** 4;
-    covers.forEach(({ face: cover, outer }, i) => {
-      cover.renderOrder = i === index && zoom > 0 ? 2 : 0;
-      if (outer) {
-        outer.renderOrder = cover.renderOrder + 0.5;
-        outer.material.opacity = i === index ? 1 - progress : 1;
+    covers.forEach((record, i) => {
+      const { face, outer, shade } = record;
+      // Finish revealing the sleeve before blending the record back into the shelf.
+      if (i === index && zoom > 0) record.emphasis = 1;
+      else if (!outer || outer.material.opacity === 1) {
+        record.emphasis *= 1 - speed;
+        if (record.emphasis < 0.001) record.emphasis = 0;
+        else fading = true;
       }
-      cover.position.z = faceDepth + (i === index && !outer ? 0.18 * progress : 0);
+      face.renderOrder = record.emphasis > 0 ? 2 : 0;
+      if (outer) outer.renderOrder = face.renderOrder + 0.5;
+      face.position.z = faceDepth + (outer ? 0 : 0.18 * progress * record.emphasis);
+      shade.material.opacity = veil.opacity * (1 - record.emphasis);
+      shade.visible = record.emphasis > 0 && shade.material.opacity > 0;
     });
     selected.face.getWorldPosition(target);
     target.lerp(home, 1 - zoom);
@@ -297,7 +332,12 @@ export function mount(
       .set(0, 0, T.MathUtils.lerp(distance, focus, progress))
       .applyQuaternion(camera.quaternion)
       .add(center);
-    if (progress !== zoom || center.distanceTo(target) > 0.0001 || Math.abs(heading - yaw) > 0.0001)
+    if (
+      fading ||
+      progress !== zoom ||
+      center.distanceTo(target) > 0.0001 ||
+      Math.abs(heading - yaw) > 0.0001
+    )
       frame = requestAnimationFrame(move);
     else frame = 0;
     render();
