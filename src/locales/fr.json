@@ -1,9 +1,20 @@
 {
+  "firstName": "Nolan",
+  "lastName": "Notargiacomo",
+  "role": "Alternant chez Schneider Electric",
+  "school": "3ᵉ année de BUT Informatique",
+  "goal": "Passionné de cybersécurité, je développe des applications et j’administre des serveurs.",
+  "home": "Retour à l’accueil",
+  "discover": "Explorer la collection",
   "shelf": "Étagère de vinyles",
   "index": "Index",
   "about": "À propos",
   "aboutPath": "/a-propos",
-  "introduction": "Je suis Nolan Notargiacomo. Cette étagère rassemble mes projets et mon journal. Chaque pochette ouvre une nouvelle page de la collection.",
+  "introduction": [
+    "Salut, moi c’est Nolan. Je suis en troisième année de BUT Informatique à l’IUT2 de Grenoble et je fais mon alternance chez Schneider Electric.",
+    "J’aime autant écrire le code d’une application que configurer le serveur qui l’héberge. Je développe des applications web avec React et Symfony. Côté administration système, je travaille notamment avec Debian, Docker et Proxmox.",
+    "C’est en cybersécurité que je veux mettre cette double compétence à profit. Ce qui me passionne, c’est de pouvoir suivre une donnée de l’interface jusqu’au serveur, comprendre qui peut y accéder à chaque étape et savoir où intervenir pour la protéger."
+  ],
   "collection": "Collection",
   "previous": "Précédent",
   "next": "Suivant",
