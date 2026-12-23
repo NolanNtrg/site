@@ -18,26 +18,6 @@ import { mount } from "./scene";
 import "@fontsource-variable/inter";
 import "./style.css";
 
-function Clock() {
-  const format = () =>
-    new Date().toLocaleTimeString("fr-FR", {
-      timeZone: "Europe/Paris",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  const [time, set] = useState(format);
-  useEffect(() => {
-    const timer = setInterval(() => set(format()), 10000);
-    return () => clearInterval(timer);
-  }, []);
-  return (
-    <span className="clock">
-      <i />
-      Paris, FR <span>{time}</span>
-    </span>
-  );
-}
-
 function Home() {
   const last = useRef(-Infinity);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -134,9 +114,7 @@ function Home() {
       </header>
       {!open && (
         <footer>
-          {zoom === 0 ? (
-            <Clock />
-          ) : (
+          {zoom > 0 && (
             <button onClick={back}>
               <ArrowLeft />
               {copy.collection}
