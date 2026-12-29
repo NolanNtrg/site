@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev",
+    "dev": "vp dev --bypass-lock",
     "build": "vp build",
     "ready": "vp check && node scripts/guardrails.mjs && tsc --noEmit && vp test run && vp build"
   },

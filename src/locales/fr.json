@@ -20,12 +20,110 @@
   "next": "Suivant",
   "explore": "Défiler pour explorer",
   "close": "Fermer",
-  "project": {
-    "label": "Projet",
-    "description": "Emplacement réservé à un projet du portfolio."
+  "project": "Projet",
+  "journal": "Journal",
+  "extract": "Sortir le disque",
+  "insert": "Ranger le disque",
+  "demo": "Démo",
+  "projects": {
+    "wave": {
+      "title": "Onde",
+      "project": "Une radio qui suit le soleil autour du monde.\nÀ chaque instant, il est six heures du matin quelque part. Onde propose de suivre ce premier rayon de soleil en écoutant les radios locales qui commencent leur journée.\nSur le globe, une ligne sépare la nuit du jour. Le trajet commence dans une ville au lever du soleil, puis continue vers l’ouest. Chaque escale a sa propre couleur sonore, des voix du premier bulletin aux morceaux qui ouvrent l’antenne.\nOn peut laisser le soleil choisir la suite ou faire tourner la Terre pour rester un peu plus longtemps dans une ville.",
+      "journal": "Un fondu relie deux stations sans couper le son.\nPendant les premiers essais, le passage d’une ville à l’autre donnait l’impression que le lecteur s’était arrêté. Le silence venait du temps de chargement du flux suivant.\nLa seconde station est maintenant préparée en avance. Dès qu’elle est audible, les deux volumes se croisent en douceur.",
+      "details": "Un globe interactif relie les stations de radio.\nChaque station est placée à partir de ses coordonnées. Quand le jour se lève, les points proches de la ligne du soleil deviennent des escales possibles.\nUn lecteur garde le nom de la ville à portée de vue pendant que le globe tourne. Si une fréquence ne répond plus, la lecture continue sur la prochaine station disponible.",
+      "stack": "React · TypeScript · Web Audio\nReact pilote le lecteur et TypeScript décrit les données de chaque station. MapLibre affiche le globe. Les flux proviennent du catalogue Radio Browser et passent par deux pistes Web Audio pour les transitions.",
+      "links": [
+        {
+          "title": "MapLibre",
+          "url": "https://maplibre.org/"
+        },
+        {
+          "title": "Radio Browser",
+          "url": "https://www.radio-browser.info/"
+        }
+      ]
+    },
+    "bloom": {
+      "title": "Florilège",
+      "project": "Un herbier sonore des jardins de quartier.\nChaque promenade laisse une trace. Au pied d’un arbre ou près d’une serre, un court enregistrement associe une plante à ce qui se passe autour d’elle. Le visiteur peut retrouver ces fragments au fil des saisons.",
+      "journal": "Chaque plante garde le son de son jardin.\nVent, conversations et oiseaux restent dans la prise. Ces bruits permettent de reconnaître un lieu, parfois mieux qu’une photographie.",
+      "details": "Carte interactive et lecteur de sons géolocalisés.\nUne carte rassemble les observations par jardin. Toucher une feuille ouvre la fiche de la plante et lance le son enregistré sur place.",
+      "stack": "Vue · IndexedDB · Web Audio",
+      "links": [
+        {
+          "title": "iNaturalist",
+          "url": "https://www.inaturalist.org/"
+        },
+        {
+          "title": "Freesound",
+          "url": "https://freesound.org/"
+        }
+      ]
+    },
+    "night": {
+      "title": "Éclipse",
+      "project": "Un agenda des concerts à découvrir après minuit.\nUne soirée commence parfois le vendredi et se termine le samedi matin. Les événements sont regroupés par nuit pour retrouver les salles encore ouvertes après un premier concert.",
+      "journal": "À 6 h, la soirée laisse place au lendemain.\nLe passage à minuit divisait une même sortie en deux dates. Décaler la coupure de quelques heures permet de garder tous les concerts de la nuit ensemble.",
+      "details": "Un calendrier filtré par quartier et par style.\nUne frise situe chaque passage entre le coucher et le lever du soleil. Les filtres permettent de repérer les concerts proches et les horaires compatibles.",
+      "stack": "Svelte · Node.js · PostgreSQL",
+      "links": [
+        {
+          "title": "OpenAgenda",
+          "url": "https://openagenda.com/"
+        },
+        {
+          "title": "MapLibre",
+          "url": "https://maplibre.org/"
+        }
+      ]
+    },
+    "loop": {
+      "title": "Boucle",
+      "project": "Un séquenceur pour composer à plusieurs.\nChacun prend une piste et pose ses notes sur la grille. À chaque tour, les ajouts des autres musiciens rejoignent le motif et transforment progressivement la boucle.",
+      "journal": "Une horloge partagée garde les pistes au même tempo.\nUne connexion lente peut décaler une note. Pour préserver le rythme, les modifications arrivées trop tard attendent le prochain passage de la boucle.",
+      "details": "Une grille rythmique partagée en temps réel.\nChaque piste peut être écoutée seule ou mise en sourdine. La grille affiche les notes ajoutées en direct et le prochain temps joué.",
+      "stack": "React · WebRTC · TypeScript",
+      "links": [
+        {
+          "title": "Tone.js",
+          "url": "https://tonejs.github.io/"
+        },
+        {
+          "title": "LiveKit",
+          "url": "https://livekit.io/"
+        }
+      ]
+    },
+    "grain": {
+      "title": "Grain",
+      "project": "Une chambre noire pour la photo numérique.\nOn choisit une image, puis on ajuste le contraste, le grain et la lumière comme au moment du tirage. Le résultat apparaît progressivement sur le papier.",
+      "journal": "La lumière module le grain du papier photo.\nUn grain uniforme aplatissait les nuances. L’effet est désormais plus discret dans les zones claires et plus marqué dans les tons intermédiaires.",
+      "details": "Filtres de grain et tirage en temps réel.\nUne vue rapprochée permet de juger les détails avant de comparer le tirage à la photographie originale. Les réglages peuvent être repris un par un.",
+      "stack": "WebGL · GLSL · TypeScript",
+      "links": [
+        {
+          "title": "Three.js",
+          "url": "https://threejs.org/"
+        },
+        {
+          "title": "Shaders",
+          "url": "https://thebookofshaders.com/"
+        }
+      ]
+    }
   },
-  "journal": {
-    "label": "Journal",
-    "description": "Emplacement réservé à une note du journal."
-  }
+  "flip": "Retourner",
+  "front": "Face A",
+  "reverse": "Face B",
+  "details": "Réalisation",
+  "store": "Ranger",
+  "stack": "Stack",
+  "resources": "Liens",
+  "sleeve": "Pochette",
+  "sections": "Rubriques",
+  "spinHint": "Choisissez une rubrique ou faites glisser le disque. Touchez la rubrique du haut pour la lire.",
+  "read": "Lire",
+  "zoomOut": "Dézoomer",
+  "nextPage": "Page suivante",
+  "previousPage": "Page précédente"
 }
