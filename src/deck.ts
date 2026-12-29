@@ -6,8 +6,8 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 export function createDeck(renderer: T.WebGLRenderer) {
   const group = new T.Group();
   group.position.set(6.7, -1.34, 2.35);
-  const player = new T.Group();
-  group.add(player);
+  const plinth = new T.Group();
+  group.add(plinth);
   const enamel = new T.MeshStandardMaterial({ color: 0xe9e5db, roughness: 0.46 });
   const black = new T.MeshStandardMaterial({ color: 0x19191b, roughness: 0.58 });
   const rubber = new T.MeshStandardMaterial({ color: 0x0d0e10, roughness: 0.95 });
@@ -76,33 +76,35 @@ export function createDeck(renderer: T.WebGLRenderer) {
   }
   const grain = makeWood();
   const table = new T.MeshStandardMaterial({ map: grain, roughness: 0.86 });
-  block(group, table, 0, -0.32, 0, 4.6, 0.19, 3.98, 0.035);
-  block(group, table, 0, -1.39, 0, 4.48, 2, 3.85, 0.02);
-  for (const x of [-0.48, 0.68])
+  const cabinet = new T.Group();
+  group.add(cabinet);
+  block(cabinet, table, 0, -0.32, 0, 4.6, 0.19, 3.98, 0.035);
+  block(cabinet, table, 0, -1.39, 0, 4.48, 2, 3.85, 0.02);
+  for (const x of [-0.585, 0.575])
     for (const z of [-0.435, 0.435]) {
-      round(player, rubber, x, -0.206, z, 0.069, 0.038);
-      round(player, steel, x, -0.19, z, 0.07, 0.016);
+      round(plinth, rubber, x, -0.206, z, 0.069, 0.038);
+      round(plinth, steel, x, -0.19, z, 0.07, 0.016);
     }
-  block(player, black, 0.105, -0.176, 0, 1.435, 0.026, 1.105, 0.012);
-  block(player, enamel, 0.105, -0.114, 0, 1.47, 0.11, 1.14, 0.024);
-  round(player, rubber, 0, -0.053, 0, 0.529, 0.013);
-  round(player, steel, 0, -0.035, 0, 0.524, 0.028);
-  round(player, chrome, 0, -0.022, 0, 0.52, 0.004);
-  round(player, rubber, 0, -0.013, 0, 0.51, 0.013);
-  round(player, chrome, 0, 0.003, 0, 0.0105, 0.045);
-  part(player, new T.SphereGeometry(0.0105, 32, 12), steel, 0, 0.025, 0).scale.y = 0.36;
-  block(player, black, 0, -0.059, -0.543, 0.06, 0.004, 0.012, 0.002);
-  block(player, amber, 0, -0.056, -0.543, 0.046, 0.003, 0.006, 0.001);
+  block(plinth, black, 0, -0.176, 0, 1.435, 0.026, 1.105, 0.012);
+  block(plinth, enamel, 0, -0.114, 0, 1.47, 0.11, 1.14, 0.024);
+  round(group, rubber, 0, -0.053, 0, 0.529, 0.013);
+  round(group, steel, 0, -0.035, 0, 0.524, 0.028);
+  round(group, chrome, 0, -0.022, 0, 0.52, 0.004);
+  round(group, rubber, 0, -0.013, 0, 0.51, 0.013);
+  round(group, chrome, 0, 0.003, 0, 0.0105, 0.045);
+  part(group, new T.SphereGeometry(0.0105, 32, 12), steel, 0, 0.025, 0).scale.y = 0.36;
+  block(group, black, 0, -0.059, -0.543, 0.06, 0.004, 0.012, 0.002);
+  block(group, amber, 0, -0.056, -0.543, 0.046, 0.003, 0.006, 0.001);
   // Pivot, counterweight, arm tube and cartridge.
-  const x = 0.638,
-    z = -0.323;
-  round(player, black, x, -0.049, z, 0.105, 0.024);
-  round(player, steel, x, -0.03, z, 0.096, 0.018);
-  round(player, rubber, x, -0.008, z, 0.081, 0.029);
-  round(player, chrome, x, 0.015, z, 0.054, 0.04);
+  const pivot = new T.Group();
+  group.add(pivot);
+  round(pivot, black, 0, -0.049, 0, 0.105, 0.024);
+  round(pivot, steel, 0, -0.03, 0, 0.096, 0.018);
+  round(pivot, rubber, 0, -0.008, 0, 0.081, 0.029);
+  round(pivot, chrome, 0, 0.015, 0, 0.054, 0.04);
   const arm = new T.Group();
-  arm.position.set(x, 0.068, z);
-  player.add(arm);
+  arm.position.y = 0.068;
+  pivot.add(arm);
   round(arm, black, 0, 0, 0, 0.058, 0.078);
   round(arm, steel, 0, 0.04, 0, 0.048, 0.009);
   round(arm, black, 0, 0.046, 0, 0.031, 0.006);
@@ -134,13 +136,37 @@ export function createDeck(renderer: T.WebGLRenderer) {
   light.shadow.bias = -0.00015;
   light.shadow.radius = 8;
   group.add(light, light.target);
+  let vertical = false;
+  arm.rotation.order = "YXZ";
   return {
     group,
-    player,
+    plinth,
     light,
+    fit(width: number, availableHeight: number) {
+      vertical = width <= 880;
+      // Only the plinth turns. The spindle stays fixed and the arm mounts on the right.
+      plinth.rotation.y = vertical ? Math.PI / 2 : 0;
+      // Trim the top on mobile while keeping the lower edge 0.63 below the spindle.
+      const length = vertical ? 1.37 : 1.47;
+      plinth.scale.x = length / 1.47;
+      if (vertical) {
+        plinth.position.set(0, 0, 0.63 - length / 2);
+        pivot.position.set(0.44, 0, -0.49);
+      } else {
+        plinth.position.set(0.105, 0, 0);
+        pivot.position.set(0.638, 0, -0.323);
+      }
+      arm.scale.z = vertical ? 0.87 : 1;
+      const diameter = Math.min(
+        width / (vertical ? 1.23 : length + 0.08),
+        availableHeight / (vertical ? length + 0.08 : 1.23),
+      );
+      // Leave wood behind the controls when a phone is held sideways.
+      cabinet.scale.x = vertical ? Math.max(1, width / (3.65 * diameter)) : 1;
+      return diameter;
+    },
     pose(engage: number) {
-      arm.rotation.order = "YXZ";
-      arm.rotation.y = 0.035 - 0.39 * engage;
+      arm.rotation.y = vertical ? 0.2 - 0.23 * engage : 0.035 - 0.39 * engage;
       arm.rotation.x = -0.09 * Math.sin(Math.PI * engage) - 0.02 * (1 - engage);
     },
     dispose() {

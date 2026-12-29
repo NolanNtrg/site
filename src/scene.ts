@@ -1,7 +1,7 @@
 import * as T from "three";
 import { levels, shelfDepth } from "./shelves";
 import { createRecord } from "./record";
-import { readingFrame } from "./reading";
+import { readingFrame, stackedControls } from "./reading";
 import { createDeck } from "./deck";
 import { clamp, collection, initialView, sectorAngle } from "./collection";
 
@@ -302,8 +302,9 @@ export function mount(
   const curtain = sheet(camera, 0, 0, -0.1, 10, 10, veil);
   curtain.renderOrder = 1;
   const deck = createDeck(renderer);
-  shadow(deck.player, 0.105, -0.224, 0, 1.42, 1.1, 0.42, 0.08).rotation.x = -Math.PI / 2;
-  shadow(deck.player, 0.105, -0.223, 0, 1.38, 1.04, 0.34, 0.035).rotation.x = -Math.PI / 2;
+  const deckCenter = new T.Vector3();
+  shadow(deck.plinth, 0, -0.224, 0, 1.42, 1.1, 0.42, 0.08).rotation.x = -Math.PI / 2;
+  shadow(deck.plinth, 0, -0.223, 0, 1.38, 1.04, 0.34, 0.035).rotation.x = -Math.PI / 2;
   const record = createRecord(3);
   const vinyl = record.group;
   scene.add(deck.group, vinyl);
@@ -334,6 +335,7 @@ export function mount(
     previewDistance = 8,
     distance = 8,
     focus = 3,
+    endDistance = 0,
     frame = 0,
     progress = 0,
     yaw = homeYaw;
@@ -468,12 +470,9 @@ export function mount(
       // Leave space for the cartridge and lift the arm before turning the record over.
       const engage =
         smoothstep(pull, 0.92, 1) * (1 - smoothstep(Math.min(turn, 1 - turn), 0, 0.12));
-      deck.pose(engage * (1 - smoothstep(detail, 0, 0.45)));
       const w = canvas.clientWidth,
         h = canvas.clientHeight;
-      const room = h - (w <= 720 && h > 540 ? 207 : h <= 540 ? 114 : 158);
-      const diameter = Math.min(w / 1.55, Math.max(room, h * 0.48) / 1.23);
-      const endDistance = h / diameter / (2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)));
+      deck.pose(engage * (1 - smoothstep(detail, 0, 0.45)));
       const view = smootherstep(pull, 0.21, 0.94);
       const panorama = Math.sin(view * Math.PI);
       const pitch = lerp(lean, 1.35, view) - 0.23 * panorama;
@@ -482,9 +481,8 @@ export function mount(
       const narrow = smoothstep(1 / camera.aspect, 1, 1.8);
       aim.copy(target).lerp(vinyl.position, lerp(0.31 + 0.45 * narrow, 1, clear));
       if (side) aim.z += 0.25 * release * (1 - narrow);
-      aim.x += view * 0.105;
+      aim.addScaledVector(deckCenter, view);
       aim.y -= 0.57 * raise;
-      if (w <= 720 && h > 540) aim.z += (view * (0.045 * h)) / diameter;
       const frame = readingFrame(w, h);
       const readDistance = h / (4 * frame.radius * Math.tan(T.MathUtils.degToRad(camera.fov / 2)));
       if (detail > 0) {
@@ -547,6 +545,12 @@ export function mount(
     previewDistance = Math.max(4.35, 3.85 / camera.aspect) / scale + 0.55;
     distance = Math.max(6.23, 4.72 / camera.aspect) / scale + 0.55;
     focus = Math.max(1.59, 1.28 / camera.aspect) / scale;
+    const stacked = stackedControls(w, h);
+    const room = h - (stacked ? 248 : h <= 540 ? 124 : 166);
+    const diameter = deck.fit(w, Math.max(room, h * 0.48));
+    endDistance = h / diameter / scale;
+    deckCenter.copy(deck.plinth.position);
+    if (stacked) deckCenter.z += (0.045 * h + 18) / diameter;
     if (!frame) move();
   }
   resize();

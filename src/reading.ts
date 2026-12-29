@@ -1,3 +1,7 @@
+export function stackedControls(width: number, height: number) {
+  return width <= 440 || (width <= 880 && height > 540);
+}
+
 // The camera and the printed lines use the same projected circle in CSS pixels.
 export function readingFrame(width: number, height: number) {
   return {

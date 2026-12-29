@@ -142,3 +142,22 @@ it("zooms out before letting upward scroll return to the hero", () => {
   expect(zoomDelta(-90, 0, 0.6)).toBeCloseTo(-0.2);
   expect(zoomDelta(-90, 0, 0)).toBe(0);
 });
+
+it("takes the shortest rotation to each named section on either side", () => {
+  const sleeve = navigateCollection(initialView, { type: "select", index: 0 });
+  expect(navigateCollection(sleeve, { type: "section", index: 2 })).toBe(sleeve);
+  const record = navigateCollection(sleeve, { type: "toggle" });
+  for (const flipped of [false, true]) {
+    for (const reading of [false, true]) {
+      for (const step of [-4, -1, 0, 1, 2, 6]) {
+        const view = { ...record, flipped, reading, step };
+        for (const index of [0, 1, 2]) {
+          const next = navigateCollection(view, { type: "section", index });
+          expect(sectorIndex(next.step)).toBe(index);
+          expect(Math.abs(next.step - step)).toBeLessThanOrEqual(1);
+          expect(next).toEqual({ ...view, step: next.step });
+        }
+      }
+    }
+  }
+});

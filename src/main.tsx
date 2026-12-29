@@ -17,8 +17,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Disc3,
-  RotateCw,
-  RotateCcw,
   FlipHorizontal2,
   ZoomIn,
   Grid2X2,
@@ -36,6 +34,7 @@ import {
 } from "./collection";
 import copy from "./locales/fr.json";
 import { label, linkPaths, printRecord } from "./record";
+import { RecordSections } from "./RecordSections";
 import { Reader } from "./Reader";
 import { mount } from "./scene";
 import "@fontsource-variable/inter";
@@ -118,6 +117,9 @@ function Home() {
   }
   function spin(step: number) {
     dispatch({ type: "spin", step });
+  }
+  function choose(index: number) {
+    dispatch({ type: "section", index });
   }
   function advance(direction: number) {
     dispatch({ type: "advance", direction });
@@ -270,6 +272,8 @@ function Home() {
         else toggle();
       }
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        // Native radio navigation also moves focus to the selected section.
+        if (e.target instanceof HTMLInputElement && e.target.type === "radio") return;
         const direction = e.key === "ArrowRight" ? 1 : -1;
         if (extracted) advance(direction);
         else select(index + direction);
@@ -358,9 +362,7 @@ function Home() {
                   : []),
               ].join(" · ")}
           </span>
-          {reading && !open && (
-            <Reader key={sector} info={info} sector={sector} advance={advance} exit={read} />
-          )}
+          {reading && !open && <Reader info={info} sector={sector} choose={choose} exit={read} />}
         </div>
       </main>
       <header inert={open}>
@@ -387,17 +389,9 @@ function Home() {
             </button>
           )}
           {focused ? (
-            <section>
+            <section className={extracted ? "record-controls" : undefined}>
               {extracted ? (
-                <div className="spin" title={copy.spinHint}>
-                  <button aria-label={copy.previousSector} onClick={() => advance(-1)}>
-                    <RotateCw />
-                  </button>
-                  <button aria-label={copy.nextSector} onClick={() => advance(1)}>
-                    {copy.rotate}
-                    <RotateCcw />
-                  </button>
-                </div>
+                <RecordSections info={info} sector={sector} choose={choose} />
               ) : (
                 <button aria-label={copy.previous} onClick={() => select(index - 1)}>
                   <ArrowLeft />

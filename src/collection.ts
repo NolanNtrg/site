@@ -46,6 +46,7 @@ export const initialView = {
 type Action =
   | { type: "select"; index: number }
   | { type: "zoom"; delta: number }
+  | { type: "section"; index: number }
   | { type: "spin"; step: number }
   | { type: "advance"; direction: number }
   | { type: "read" | "toggle" | "flip" | "back" | "shelf" };
@@ -60,6 +61,12 @@ export function navigateCollection(view: typeof initialView, action: Action) {
       return view.extracted
         ? { ...view, step: Math.round(view.step) + action.direction }
         : { ...initialView, index: wrap(view.index + action.direction), zoom: 1 };
+    case "section": {
+      if (!view.extracted) return view;
+      // Pick the nearest occurrence of this section across full revolutions.
+      const turns = Math.round((view.step - action.index) / 3);
+      return { ...view, step: action.index + 3 * turns };
+    }
     case "spin":
       return view.extracted && !view.reading ? { ...view, step: action.step } : view;
     case "read":
